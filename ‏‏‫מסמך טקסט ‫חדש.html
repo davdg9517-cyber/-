@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>אימות 5 שמות</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f6fa; margin:0; }
+    .card {
+      max-width: 480px; margin: 60px auto; background:#fff; padding:24px;
+      border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,.08); text-align:center;
+    }
+    h1 { font-size:22px; margin:0 0 14px; }
+    p { color:#666; margin:0 0 18px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:10px; margin-bottom:14px; }
+    input {
+      padding:10px 12px; font-size:16px; border:1px solid #ddd; border-radius:8px; outline:0;
+    }
+    button {
+      width:100%; padding:12px; font-size:16px; border:0; border-radius:10px;
+      background:#2d7ef7; color:#fff; cursor:pointer;
+    }
+    .result { margin-top:16px; font-size:18px; font-weight:bold; }
+    .ok { color:#0a8a42; }
+    .err { color:#d93025; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>בדיקת 5 שמות</h1>
+    <p>מלא/י את חמשת השמות. אם כולם נכונים — יוצג הקוד.</p>
+
+    <div class="grid">
+      <input id="n1" placeholder="שם 1" />
+      <input id="n2" placeholder="שם 2" />
+      <input id="n3" placeholder="שם 3" />
+      <input id="n4" placeholder="שם 4" />
+      <input id="n5" placeholder="שם 5" />
+    </div>
+
+    <button id="checkBtn">בדוק</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    // ===== לעריכה שלך =====
+    // חמשת השמות הנכונים (ללא כפילויות)
+    const requiredNames = ["מרדכי", "יצחק", "שמחה", "בנימין", "יעקב"];
+    // הקוד שיוצג אם כל החמישה נכונים
+    const secretCode = "1234-ABCD";
+    // ======================
+
+    const ids = ["n1","n2","n3","n4","n5"];
+    const resultEl = document.getElementById("result");
+
+    function normalize(str) {
+      return str.trim();
+    }
+
+    function checkNames() {
+      resultEl.textContent = "";
+      resultEl.className = "result";
+
+      // קריאה של כל 5 השדות
+      const entered = ids.map(id => normalize(document.getElementById(id).value));
+
+      // בדיקות בסיסיות
+      if (entered.some(v => v.length === 0)) {
+        resultEl.textContent = "שגיאה: יש למלא את כל חמשת השמות.";
+        resultEl.classList.add("err");
+        return;
+      }
+
+      // השוואה כקבוצה: חייבים להיות בדיוק חמשת השמות הנדרשים (סדר לא משנה)
+      const setEntered = new Set(entered);
+      const setRequired = new Set(requiredNames);
+
+      const allMatch =
+        setEntered.size === setRequired.size &&
+        [...setRequired].every(name => setEntered.has(name));
+
+      if (allMatch) {
+        resultEl.textContent = "הקוד שלך: " + secretCode;
+        resultEl.classList.add("ok");
+      } else {
+        resultEl.textContent = "שגיאה: השמות שהוזנו אינם תואמים.";
+        resultEl.classList.add("err");
+      }
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", checkNames);
+  </script>
+</body>
+</html>
